@@ -44,19 +44,25 @@ public class Metodoss{
     Connection con;
     // Declaramos los datos de conexion a la bd
     private static final String driver="com.mysql.cd.jdbc.Driver";
-    private static final String user="root";
-    private static final String pass="20251221";
-    private static final String url="jdbc:mysql://localhost:3306/prueba1";
+    private static final String user=env("DB_USER","root");
+    private static final String pass=env("DB_PASSWORD","");
+    private static final String url=env("DB_URL","jdbc:mysql://localhost:3306/prueba1");
     private static PreparedStatement stmt = null;
     
     //Declaramos el correo a utilizar
-    private static final String correoEgresados="stmegresadosucv@gmail.com";
-    private static final String contraCorreo = "pyjc xcci pbyd migx";
+    private static final String correoEgresados=env("MAIL_USER","");
+    private static final String contraCorreo = env("MAIL_PASSWORD","");
     private Properties mProperties;
     private Session mSession;
     private MimeMessage mCorreo;
     
     
+    // Lee la configuracion del entorno para no guardar credenciales en el codigo
+    private static String env(String nombre, String porDefecto){
+        String valor = System.getenv(nombre);
+        return valor == null ? porDefecto : valor;
+    }
+
     public Connection abrirconeccion(){
         try {
             Class.forName("com.mysql.jdbc.Driver");
